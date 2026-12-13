@@ -10,7 +10,7 @@ keywords:
   - certificate
   - ca
   - trust
-home: https://github.com/karthick-kk/k8s-mutate-webhook-addca
+home: https://github.com/kubetrust/kubetrust
 maintainers:
   - name: karthick-kk
 dependencies:
