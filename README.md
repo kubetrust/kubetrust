@@ -49,7 +49,7 @@ kubetrust works by:
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/kubetrust.git
+git clone https://github.com/kubetrust/kubetrust.git
 cd kubetrust
 
 # Update chart dependencies (downloads trust-manager)
