@@ -71,7 +71,7 @@
   {{- /* Raw PEM: native disclosure — monospace is reserved for PEM content
          (guardrail 3); no JS needed. */}}
   <details class="pem-details">
-    <summary id="pem-title">Raw PEM — {{.CertCount}} certificate{{if ne .CertCount 1}}s{{end}}</summary>
+    <summary id="pem-title">Raw PEM: {{.CertCount}} certificate{{if ne .CertCount 1}}s{{end}}</summary>
     <pre class="pem-pre mono">{{.Raw}}</pre>
   </details>
 </section>

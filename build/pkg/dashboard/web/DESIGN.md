@@ -199,8 +199,8 @@ styling of these patterns elsewhere.
 1. **stat-card** — icon + label + big tabular number + delta/trend line.
    States: populated, loading (skeleton shimmer), stale/error (muted value +
    stale dot).
-2. **chip** — Material status pill: tonal fill + text label
-   (no leading dot); variants
+2. **chip** — Material status pill: flat tonal fill + text label
+   (no leading dot, no border outline); variants
    `chip-success|chip-warning|chip-danger|chip-neutral|chip-info`. States:
    static, filter-toggle (aria-pressed, primary-soft when active).
 3. **table** — toolbar (search + filter-bar + actions), dense rows

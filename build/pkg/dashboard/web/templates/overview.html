@@ -137,7 +137,7 @@
     </table>
   </div>
   {{else}}
-  <div class="table-empty">No admission decisions recorded yet — waiting for admission traffic.</div>
+  <div class="table-empty">No admission decisions recorded yet; waiting for admission traffic.</div>
   {{end}}
 </section>
 {{else if .View.EngineWarning}}
@@ -152,7 +152,7 @@
 {{else}}
 <div class="banner" role="status">
   <svg class="icon" aria-hidden="true"><use href="/static/icons/icons.svg#i-warning"></use></svg>
-  <span>{{.View.Engine}} engine — admission stats unavailable</span>
+  <span>{{.View.Engine}} engine: admission stats unavailable</span>
 </div>
 {{end}}
 {{end}}

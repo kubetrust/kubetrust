@@ -781,7 +781,7 @@ func TestSummaryFragmentRenders(t *testing.T) {
 	assert.Contains(t, body, `<span class="chip chip-danger">1 errors</span>`)
 
 	// No engine banner while the engine is webhook.
-	assert.NotContains(t, body, "engine — admission stats unavailable")
+	assert.NotContains(t, body, "engine: admission stats unavailable")
 }
 
 // The fragment must render on a cold start too (nil inventory/resolver): the
@@ -807,7 +807,7 @@ func TestSummaryFragmentEngineBanner(t *testing.T) {
 	require.NoError(t, tpl.ExecuteTemplate(&buf, "summary-cards", data))
 	body := buf.String()
 
-	assert.Contains(t, body, "MAP engine — admission stats unavailable")
+	assert.Contains(t, body, "MAP engine: admission stats unavailable")
 	assert.Contains(t, body, `role="status"`, "banner is announced as a status region")
 	assert.NotContains(t, body, "Webhook health")
 	// Stat cards still render in MAP mode.
@@ -964,7 +964,7 @@ func TestNsRowsFragmentRenders(t *testing.T) {
 
 	// Counts + mount-override indicator (chip pairs color with a text label).
 	assert.Regexp(t, `(?s)data-ns-name="prod".*?<td class="num">1</td>`, body)
-	assert.Contains(t, body, `<span class="chip chip-info" title="1 configured mount path — overrides the default bundle mount">override · 1</span>`)
+	assert.Contains(t, body, `<span class="chip chip-info" title="1 configured mount path, overrides the default bundle mount">override · 1</span>`)
 
 	// Drawer-open action per row (reused by the workloads Exclude action).
 	assert.Equal(t, 2, strings.Count(body, `data-ns-drawer-open="/ui/fragments/namespaces/`), "one drawer-open action per row")
@@ -1897,7 +1897,7 @@ func TestSettingsPageRenders(t *testing.T) {
 	// Engine card + compatibility note; no MAP banner on the webhook engine.
 	assert.Contains(t, body, "Engine mode")
 	assert.Contains(t, body, "MutatingAdmissionWebhook")
-	assert.NotContains(t, body, "engine — admission is enforced by network policy")
+	assert.NotContains(t, body, "engine: admission is enforced by network policy")
 
 	// Read-write indicator (data-driven, not hidden server-side).
 	assert.Contains(t, body, `<span class="chip chip-info">Read-write</span>`)
@@ -2009,7 +2009,7 @@ func TestSummaryFragmentMapBannerLive(t *testing.T) {
 	srv.Handler().ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/ui/fragments/summary", nil))
 	require.Equal(t, http.StatusOK, w.Code)
 	body := w.Body.String()
-	assert.Contains(t, body, "map engine — admission stats unavailable")
+	assert.Contains(t, body, "map engine: admission stats unavailable")
 	assert.Contains(t, body, `role="status"`)
 	assert.NotContains(t, body, "Webhook health")
 }
@@ -2022,7 +2022,7 @@ func TestSettingsPageMapEngineLive(t *testing.T) {
 	srv.Handler().ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/?page=settings", nil))
 	require.Equal(t, http.StatusOK, w.Code)
 	body := w.Body.String()
-	assert.Contains(t, body, "map engine — admission is enforced by network policy")
+	assert.Contains(t, body, "map engine: admission is enforced by network policy")
 	assert.NotContains(t, body, "MutatingAdmissionWebhook")
 }
 
@@ -2094,7 +2094,7 @@ func TestSummaryFragmentMapBannerHealthyKeepsNeutral(t *testing.T) {
 	srv.Handler().ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/ui/fragments/summary", nil))
 	require.Equal(t, http.StatusOK, w.Code)
 	body := w.Body.String()
-	assert.Contains(t, body, "map engine — admission stats unavailable")
+	assert.Contains(t, body, "map engine: admission stats unavailable")
 	assert.Contains(t, body, `role="status"`)
 	assert.NotContains(t, body, `banner-danger`)
 }

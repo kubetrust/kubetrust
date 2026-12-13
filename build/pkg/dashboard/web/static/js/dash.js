@@ -348,13 +348,13 @@
     var name = (nameIn.value || '').trim();
     if (!name) {
       nameIn.setAttribute('aria-invalid', 'true');
-      showError(err, 'Enter a workload name — e.g. web or web-*.');
+      showError(err, 'Enter a workload name, e.g. web or web-*.');
       return;
     }
     var entry = kindSel.value + '/' + name;
     if (!ENTRY_RE.test(entry)) {
       nameIn.setAttribute('aria-invalid', 'true');
-      showError(err, 'Use a workload name (letters, digits, dashes) with an optional trailing * — e.g. web or web-*.');
+      showError(err, 'Use a workload name (letters, digits, dashes) with an optional trailing *, e.g. web or web-*.');
       return;
     }
     var lis = d.querySelectorAll('li[data-ns-entry]');
@@ -439,7 +439,7 @@
           function () { reject(new Error('request failed with status ' + resp.status)); }
         );
       }, function () {
-        reject(new Error('request failed — the dashboard could not reach the cluster API'));
+        reject(new Error('request failed: the dashboard could not reach the cluster API'));
       });
     });
   }
@@ -488,7 +488,7 @@
           bad.setAttribute('aria-invalid', 'true');
           bad.focus();
         }
-        showError(mountErr, 'Every row needs a mount path — an empty override is not allowed.');
+        showError(mountErr, 'Every row needs a mount path; an empty override is not allowed.');
         return;
       }
     }
@@ -536,7 +536,7 @@
       putJSON(step.url, step.body).then(next, function (err) {
         setSaving(d, false);
         showError(step.err, err.message);
-        toast('error', 'Could not save ' + step.label + ' for ' + name + ' — ' + err.message);
+        toast('error', 'Could not save ' + step.label + ' for ' + name + ': ' + err.message);
       });
     })();
   }

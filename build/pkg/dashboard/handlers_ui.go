@@ -742,7 +742,7 @@ func bundleBanner(info *bundle.BundleInfo) (text, class string) {
 	}
 	if len(critical) > 0 {
 		return "Expired or expiring within 7 days: " + strings.Join(critical, ", ") +
-			" — rotate before pods pick up an untrusted CA.", "banner-danger"
+			". Rotate before pods pick up an untrusted CA.", "banner-danger"
 	}
 	if len(warning) > 0 {
 		return "Expiring within 30 days: " + strings.Join(warning, ", ") +

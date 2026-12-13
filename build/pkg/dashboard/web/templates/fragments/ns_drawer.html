@@ -20,7 +20,7 @@
     {{- if .Warnings}}
     <div class="banner" role="status">
       <svg class="icon" aria-hidden="true"><use href="/static/icons/icons.svg#i-warning"></use></svg>
-      <span>Some annotation entries could not be parsed and were ignored — the settings below are what admission acts on.</span>
+      <span>Some annotation entries could not be parsed and were ignored. The settings below are what admission acts on.</span>
     </div>
     {{- end}}
 
@@ -43,7 +43,7 @@
       {{- /* data-ns-empty-hint: dash.js hides this the moment the pending
              list gains an entry chip and restores it when the list empties
              again (server renders it only for the empty case). */}}
-      <p class="hint" data-ns-empty-hint>No exclusions — every workload in {{.Name}} is eligible for injection.</p>
+      <p class="hint" data-ns-empty-hint>No exclusions; every workload in {{.Name}} is eligible for injection.</p>
       {{- end}}
       {{- if not .ReadOnly}}
       <div class="ns-editor-row">
@@ -61,7 +61,7 @@
                placeholder="web or web-*" spellcheck="false" autocomplete="off">
         <button type="button" class="btn btn-secondary" data-ns-add-entry>Add</button>
       </div>
-      <p class="hint">Trailing * matches by prefix — Job/sync-* skips every Job whose name starts with sync-.</p>
+      <p class="hint">Trailing * matches by prefix: Job/sync-* skips every Job whose name starts with sync-.</p>
       <p class="field-error" data-ns-excl-error role="alert" hidden></p>
       {{- end}}
     </section>

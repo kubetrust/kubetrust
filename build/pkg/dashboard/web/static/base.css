@@ -553,7 +553,7 @@ body::before {
   display: inline-flex;
   align-items: center;
   padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent; /* flat Material fill: no outline */
   border-radius: var(--radius-pill);
   background: var(--color-surface-alt);
   color: var(--color-text-muted);
@@ -565,31 +565,26 @@ body::before {
 .chip-success {
   color: var(--color-success);
   background: var(--color-success-chip-bg);
-  border-color: var(--color-success-chip-border);
 }
 
 .chip-warning {
   color: var(--color-warning);
   background: var(--color-warning-chip-bg);
-  border-color: var(--color-warning-chip-border);
 }
 
 .chip-danger {
   color: var(--color-danger);
   background: var(--color-danger-chip-bg);
-  border-color: var(--color-danger-chip-border);
 }
 
 .chip-neutral {
   color: var(--color-neutral);
   background: var(--color-neutral-chip-bg);
-  border-color: var(--color-neutral-chip-border);
 }
 
 .chip-info {
   color: var(--color-info-text);
   background: var(--color-primary-soft);
-  border-color: var(--color-primary);
 }
 
 /* Filter chips are toggle buttons (aria-pressed), not labels. */
@@ -604,7 +599,6 @@ body::before {
 .chip-filter[aria-pressed="true"] {
   color: var(--color-on-primary);
   background: var(--color-primary);
-  border-color: var(--color-primary);
 }
 
 /* ---------- Overview page (task 3): banner, meta row, sparkline, feed ---------- */

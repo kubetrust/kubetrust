@@ -13,7 +13,7 @@
 <tr><td colspan="6">
   <div class="empty-state">
     <svg class="icon" aria-hidden="true"><use href="/static/icons/icons.svg#i-cube"></use></svg>
-    <p>No namespaces found — enable one by labeling it kubetrust=enabled, then refresh.</p>
+    <p>No namespaces found. Enable one by labeling it kubetrust=enabled, then refresh.</p>
   </div>
 </td></tr>
 {{- end}}
@@ -27,7 +27,7 @@
   <td class="num">{{.ExclusionsCount}}</td>
   <td>
     {{- if .MountOverride}}
-    <span class="chip chip-info" title="{{.MountPathCount}} configured mount path{{if ne .MountPathCount 1}}s{{end}} — overrides the default bundle mount">override · {{.MountPathCount}}</span>
+    <span class="chip chip-info" title="{{.MountPathCount}} configured mount path{{if ne .MountPathCount 1}}s{{end}}, overrides the default bundle mount">override · {{.MountPathCount}}</span>
     {{- else}}
     <span class="ns-none" aria-label="No mount override">—</span>
     {{- end}}
