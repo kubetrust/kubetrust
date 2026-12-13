@@ -144,10 +144,10 @@ Layout: `--sidebar-w: 224px` (collapses to `--sidebar-w-collapsed: 64px` under
 
 | Token | Value |
 |---|---|
-| `--radius-sm` | 3px (chips, dots) |
+| `--radius-sm` | 3px (badges, skeletons) |
 | `--radius-md` | 4px (buttons, inputs, table corners) |
 | `--radius-lg` | 8px (cards, drawers, toasts, dialogs) |
-| `--radius-pill` | 999px (toggle track) |
+| `--radius-pill` | 999px (chips, toggle track) |
 | `--shadow-1` | `0 1px 2px rgb(16 24 32 / 0.08), 0 1px 3px rgb(16 24 32 / 0.10)` (cards) |
 | `--shadow-2` | `0 4px 12px rgb(16 24 32 / 0.16)` (sticky header, popovers) |
 | `--shadow-3` | `-8px 0 24px rgb(16 24 32 / 0.28)` (drawer over backdrop) |
@@ -162,9 +162,9 @@ Layout: `--sidebar-w: 224px` (collapses to `--sidebar-w-collapsed: 64px` under
 Component geometry tokens (all fixed dimensions; proportional units like %,
 em, vw, ch and calc() of tokens are exempt): `--icon-size` 20px,
 `--icon-size-sm` 16px, `--icon-size-lg` 32px, `--stroke-w` 2px,
-`--chip-dot` 6px, `--drawer-w` 480px, `--toast-max-w` 360px,
+`--drawer-w` 480px, `--toast-max-w` 360px,
 `--toast-accent-w` 3px, `--dialog-max-w` 440px, `--measure` 40ch,
-`--stat-card-min` 180px, `--toggle-w` 36px, `--toggle-h` 20px.
+`--stat-card-min` 180px, `--toggle-w` 44px, `--toggle-h` 24px.
 
 - All transitions 150–200ms ease-out (drawers, chips, htmx swaps, toggle,
   toast). Nothing in the UI animates longer than 250ms — the sole exemption
@@ -199,7 +199,8 @@ styling of these patterns elsewhere.
 1. **stat-card** — icon + label + big tabular number + delta/trend line.
    States: populated, loading (skeleton shimmer), stale/error (muted value +
    stale dot).
-2. **chip** — status pill: dot + text label; variants
+2. **chip** — Material status pill: tonal fill + text label
+   (no leading dot); variants
    `chip-success|chip-warning|chip-danger|chip-neutral|chip-info`. States:
    static, filter-toggle (aria-pressed, primary-soft when active).
 3. **table** — toolbar (search + filter-bar + actions), dense rows
@@ -216,7 +217,7 @@ styling of these patterns elsewhere.
 6. **toast** — bottom-right stack; success/error variants; error toasts carry
    an actionable message and stay until dismissed, success auto-dismiss 5s;
    announce via `role="status"` / `role="alert"`.
-7. **toggle** — accessible switch (`role="switch"`, aria-checked, Enter/Space)
+7. **toggle** — Material switch (`role="switch"`, aria-checked, Enter/Space)
    for namespace enable/disable; hidden when readOnly; 150ms thumb motion.
 8. **filter-bar** — kind dropdown, namespace dropdown, status chips, debounced
    (300ms) text search; drives htmx row-fragment GETs.
@@ -229,7 +230,9 @@ styling of these patterns elsewhere.
 
 - Fixed sidebar (navy): "kubetrust" logo text, 7 nav items (sprite icon +
   label, active highlight), engine badge + version pinned at bottom; collapses
-  to icons on narrow viewports.
+  to icons on narrow viewports. The sidebar column is filled to the full page
+  height (a grid filler behind the sticky 100vh nav) so no page background
+  shows below it on tall pages.
 - Header: page title (left), theme toggle (right, `aria-pressed`, persists
   `data-theme` in localStorage key `kubetrust-theme`).
 - Content column: max-width 1280px, 8px-grid spacing; stat-card row, then

@@ -100,7 +100,6 @@
   --icon-size-sm: 16px;
   --icon-size-lg: 32px;
   --stroke-w: 2px;
-  --chip-dot: 6px;
   --drawer-w: 480px;
   --toast-max-w: 360px;
   --toast-accent-w: 3px;
@@ -108,8 +107,8 @@
   --measure: 40ch;
   --stat-card-min: 180px;
   --cert-card-min: 280px; /* bundle page cert card floor (task 6) */
-  --toggle-w: 36px;
-  --toggle-h: 20px;
+  --toggle-w: 44px;
+  --toggle-h: 24px;
   --spark-h: 96px; /* overview sparkline (fixed height: no swap layout shift) */
 
   /* Radii */
